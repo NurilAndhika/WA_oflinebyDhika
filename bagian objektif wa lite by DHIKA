@@ -1,0 +1,58 @@
+# Implementation Plan - Login Features, App Icon, and PDF Documentation
+
+The goal is to enhance the "NgoChat" app with authentication roles, a custom monument-themed icon, and official PDF documentation.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The login feature will be a mock implementation since the app is designed to be offline. Credentials will be predefined for "Pembuat" and "VIP" roles for demonstration purposes.
+
+> [!NOTE]
+> Since "Monumen Alek Lacor" isn't a widely documented landmark, I will generate a premium-looking monument icon that fits the name and Indonesian aesthetic.
+
+## Proposed Changes
+
+### Dependencies
+#### [MODIFY] [pubspec.yaml](file:///c:/Dokumen/vscode/WA_offline/pubspec.yaml)
+- Add `pdf` and `printing` for PDF generation.
+- Add `path_provider` to save the PDF.
+- Add `flutter_launcher_icons` for app icon management.
+
+### Authentication & Roles
+#### [NEW] [auth_provider.dart](file:///c:/Dokumen/vscode/WA_offline/lib/providers/auth_provider.dart)
+- Create a provider to manage user roles: `Guest`, `VIP`, and `Pembuat`.
+- Handle login/logout logic.
+
+#### [NEW] [login_screen.dart](file:///c:/Dokumen/vscode/WA_offline/lib/screens/login_screen.dart)
+- Create a beautiful login UI with role selection or specific credentials.
+
+#### [MODIFY] [main.dart](file:///c:/Dokumen/vscode/WA_offline/lib/main.dart)
+- Integrate `AuthProvider`.
+- Update the home screen to show user role status.
+
+### App Icon
+#### [NEW] [flutter_launcher_icons.yaml](file:///c:/Dokumen/vscode/WA_offline/flutter_launcher_icons.yaml)
+- Configure the tool to use the generated monument image.
+
+#### [NEW] [alek_lacor_logo.png](file:///c:/Dokumen/vscode/WA_offline/assets/images/alek_lacor_logo.png)
+- Generate and save the new logo.
+
+### PDF Documentation
+#### [NEW] [pdf_service.dart](file:///c:/Dokumen/vscode/WA_offline/lib/services/pdf_service.dart)
+- Implement PDF generation using the `pdf` package.
+- Include app info, features, and user guides.
+
+#### [NEW] [NgoChat_Documentation.pdf](file:///c:/Dokumen/vscode/WA_offline/NgoChat_Documentation.pdf)
+- Generate the final PDF file in the root directory.
+
+## Verification Plan
+
+### Automated Tests
+- Run `flutter pub get` to verify dependencies.
+- Verify UI flows via code inspection.
+
+### Manual Verification
+- Verify the login screen appears on startup.
+- Verify that logging in as "Pembuat" or "VIP" changes the UI state.
+- Check the generated PDF file content.
+- Verify the app icon configuration is correct.
